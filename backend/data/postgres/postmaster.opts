@@ -1,1 +1,0 @@
-D:/DENTAL-CLINIC-POS/backend/node_modules/@embedded-postgres/windows-x64/native/bin/postgres.exe "-D" "D:\DENTAL-CLINIC-POS\backend\data\postgres" "-p" "55432" "-c" "listen_addresses=localhost"
