@@ -254,8 +254,12 @@ billingRouter.patch('/invoices/:id', route(async (req, res) => {
       discount: req.body?.discount ?? row.discount,
       taxPercent: 0,
     });
-    if (priced.totalCents < moneyToCents(row.amount_paid)) {
-      throw new HttpError(400, 'The new total cannot be less than the amount already paid.');
+    const paidCents = moneyToCents(row.amount_paid);
+    if (priced.totalCents < paidCents) {
+      await client.query(
+        `INSERT INTO payments (invoice_id, amount, method, kind, notes, recorded_by) VALUES ($1,$2,'Cash','refund',$3,$4)`,
+        [row.id, moneyString(paidCents - priced.totalCents), 'Adjusted with the invoice', req.user.id],
+      );
     }
     const notes = req.body?.notes != null ? text(req.body.notes, { max: 1000, field: 'Notes', multiline: true }) : row.notes;
     await client.query(
@@ -358,7 +362,14 @@ billingRouter.post('/invoices/:id/void', route(async (req, res) => {
     const row = current.rows[0];
     if (!row) throw new HttpError(404, 'Invoice not found');
     if (row.status === 'void') throw new HttpError(409, 'This invoice is already void');
-    if (moneyToCents(row.amount_paid) > 0) throw new HttpError(409, 'Refund the payments before voiding this invoice');
+    const paidCents = moneyToCents(row.amount_paid);
+    if (paidCents > 0) {
+      await client.query(
+        `INSERT INTO payments (invoice_id, amount, method, kind, notes, recorded_by) VALUES ($1,$2,'Cash','refund',$3,$4)`,
+        [row.id, moneyString(paidCents), 'Voided with the invoice', req.user.id],
+      );
+      await recalc(client, row.id);
+    }
     await client.query(
       `UPDATE invoices SET status = 'void', void_reason = $1, voided_at = NOW(), voided_by = $2 WHERE id = $3`,
       [reason, req.user.id, row.id],

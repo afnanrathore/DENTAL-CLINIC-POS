@@ -536,6 +536,20 @@ test('Dental Clinic POS requirements', { concurrency: false, timeout: 180000 }, 
     });
     assert.equal(voidResult.status, 200, JSON.stringify(voidResult.json));
     assert.equal(voidResult.json.invoice.status, 'void');
+    const paidVoid = await api('/api/invoices', {
+      method: 'POST',
+      token: reception.token,
+      body: { patientId: patient.id, lines: [{ description: 'Extraction', quantity: 1, unitPrice: 4000 }] },
+    });
+    assert.equal(paidVoid.json.invoice.status, 'paid');
+    const directVoid = await api(`/api/invoices/${paidVoid.json.invoice.id}/void`, {
+      method: 'POST',
+      token: reception.token,
+      body: { confirm: true, reason: 'Wrong visit' },
+    });
+    assert.equal(directVoid.status, 200, JSON.stringify(directVoid.json));
+    assert.equal(directVoid.json.invoice.status, 'void');
+    assert.equal(directVoid.json.invoice.amountPaid, 0);
 
     const idempotent = await api('/api/invoices', {
       method: 'POST',
@@ -599,7 +613,9 @@ test('Dental Clinic POS requirements', { concurrency: false, timeout: 180000 }, 
       token: admin.token,
       body: { lines: [{ description: 'Admin correction', quantity: 1, unitPrice: 800 }], discount: 0, taxPercent: 0 },
     });
-    assert.equal(adminTooLow.status, 400);
+    assert.equal(adminTooLow.status, 200, JSON.stringify(adminTooLow.json));
+    assert.equal(adminTooLow.json.invoice.total, 800);
+    assert.equal(adminTooLow.json.invoice.amountPaid, 800);
     const adminOlder = await api(`/api/invoices/${olderInvoice.json.invoice.id}`, {
       method: 'PATCH',
       token: admin.token,

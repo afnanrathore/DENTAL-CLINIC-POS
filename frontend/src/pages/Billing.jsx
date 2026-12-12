@@ -287,7 +287,7 @@ function InvoiceDetail({ id }) {
         </Card>
       )}
       <div className="flex gap-2">
-          {invoice.status !== 'void' && invoice.amountPaid === 0 && <Button variant="ghost" onClick={() => setVoidOpen(true)}>Void invoice</Button>}
+          {invoice.status !== 'void' && <Button variant="ghost" onClick={() => setVoidOpen(true)}>Void invoice</Button>}
           {user.role === 'admin' && invoice.status === 'pending' && invoice.amountPaid === 0 && <Button variant="danger" onClick={() => setDeleteOpen(true)}>Delete unpaid invoice</Button>}
           {deleteOpen && (
             <ConfirmModal
