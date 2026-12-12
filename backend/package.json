@@ -1,0 +1,24 @@
+{
+  "name": "dental-clinic-pos-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Central API for the Dental Clinic POS. Clients never open the SQLite database directly.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-timeout 180000 test/requirements.test.js",
+    "package:win": "node scripts/build-server-exe.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "helmet": "^8.3.0",
+    "pdfkit": "^0.15.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
+  }
+}

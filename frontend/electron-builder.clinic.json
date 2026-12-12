@@ -1,0 +1,41 @@
+{
+  "appId": "local.noordental.clinic-pos.client",
+  "productName": "Dental Clinic POS",
+  "directories": {
+    "output": "release-client-build"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "asar": true,
+  "extraResources": [],
+  "extraMetadata": {
+    "name": "dental-clinic-pos-client"
+  },
+  "win": {
+    "target": [
+      "nsis"
+    ],
+    "icon": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\icon.ico",
+    "signAndEditExecutable": false
+  },
+  "nsis": {
+    "installerIcon": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\icon.ico",
+    "uninstallerIcon": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\icon.ico",
+    "installerHeader": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\installerHeader.bmp",
+    "installerSidebar": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\installerSidebar.bmp",
+    "uninstallerSidebar": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\installerSidebar.bmp",
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "allowElevation": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Dental Clinic POS",
+    "artifactName": "Dental-Clinic-POS-Client-Setup.exe",
+    "deleteAppDataOnUninstall": true,
+    "runAfterFinish": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "dental-clinic-pos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline multi-user dental clinic POS for Windows. Electron clients talk to a central server and a SQLite database on the admin computer.",
+  "scripts": {
+    "setup": "npm install --prefix backend && npm install --prefix frontend",
+    "server": "npm start --prefix backend",
+    "client": "npm run dev --prefix frontend",
+    "demo": "node scripts/demo.js",
+    "test": "npm test --prefix backend",
+    "build": "npm run build --prefix frontend",
+    "exe:server": "npm run package:win --prefix backend && npm run package:admin --prefix frontend",
+    "exe:client": "npm run package:client --prefix frontend",
+    "exe": "npm run package:win --prefix backend && npm run package:win --prefix frontend"
+  }
+}

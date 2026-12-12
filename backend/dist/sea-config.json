@@ -1,0 +1,8 @@
+{
+  "main": "D:\\DENTAL-CLINIC-POS\\backend\\dist\\server.cjs",
+  "output": "D:\\DENTAL-CLINIC-POS\\backend\\dist\\sea-prep.blob",
+  "disableExperimentalSEAWarning": true,
+  "assets": {
+    "schema.sql": "D:\\DENTAL-CLINIC-POS\\database\\schema.sql"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "appId": "local.noordental.clinic-pos.admin",
+  "productName": "Dental Clinic POS Admin",
+  "directories": {
+    "output": "release-admin-build"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "asar": true,
+  "extraResources": [
+    {
+      "from": "D:\\DENTAL-CLINIC-POS\\backend\\dist\\Dental-Clinic-POS-Server.exe",
+      "to": "server/Dental-Clinic-POS-Server.exe"
+    }
+  ],
+  "extraMetadata": {
+    "name": "dental-clinic-pos-admin"
+  },
+  "win": {
+    "target": [
+      "nsis"
+    ],
+    "icon": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\icon.ico",
+    "signAndEditExecutable": false
+  },
+  "nsis": {
+    "installerIcon": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\icon.ico",
+    "uninstallerIcon": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\icon.ico",
+    "installerHeader": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\installerHeader.bmp",
+    "installerSidebar": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\installerSidebar.bmp",
+    "uninstallerSidebar": "D:\\DENTAL-CLINIC-POS\\frontend\\build\\installerSidebar.bmp",
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "allowElevation": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Dental Clinic POS Admin",
+    "artifactName": "Dental-Clinic-POS-Admin-Setup.exe",
+    "deleteAppDataOnUninstall": false,
+    "runAfterFinish": false
+  }
+}
